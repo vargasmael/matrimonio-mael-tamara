@@ -935,9 +935,10 @@
     "name": "Jose Manuel Casanueva",
     "normalized": "jose manuel casanueva",
     "rsvp": {
-      "status": "pending",
+      "status": "attending",
       "attendees": 1,
-      "confirmedAt": null
+      "message": "No se reproduzcan más, sigan tirando y sean felices por siempre queridos mios",
+      "confirmedAt": "2026-11-26T21:47:51.750Z"
     }
   },
   {
