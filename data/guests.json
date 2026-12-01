@@ -698,9 +698,11 @@
     "name": "Mauricio Silva",
     "normalized": "mauricio silva",
     "rsvp": {
-      "status": "pending",
+      "status": "attending",
       "attendees": 1,
-      "confirmedAt": null
+      "dietary": "No",
+      "message": "Que alegria y felicidad que al pasar de los años esten juntos y sean una familia tan hermosa agradezco me inviten a ser parte de esta gran celebracion\nLos quiero mucho",
+      "confirmedAt": "2026-12-01T17:31:08.240Z"
     }
   },
   {
