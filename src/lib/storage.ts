@@ -8,6 +8,7 @@ export type Rsvp = {
   attendees: number;
   dietary?: string;
   message?: string;
+  companionName?: string;
   confirmedAt?: string | null;
 };
 
@@ -15,6 +16,7 @@ export type Guest = {
   id: string;
   name: string;
   normalized: string;
+  plusOne?: boolean;
   rsvp: Rsvp;
 };
 
@@ -217,6 +219,7 @@ export async function updateRsvp(
     attendees: patch.attendees ?? 1,
     dietary: patch.dietary,
     message: patch.message,
+    companionName: patch.companionName,
     confirmedAt: new Date().toISOString(),
   };
   if (usingGithub) {
@@ -260,6 +263,7 @@ export async function updateRsvp(
         attendees: merged.attendees,
         dietary: merged.dietary ?? null,
         message: merged.message ?? null,
+        companionName: merged.companionName ?? null,
         confirmedAt: merged.confirmedAt,
         storageError: error instanceof Error ? error.message : String(error),
         vercel: IS_VERCEL,

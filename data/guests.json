@@ -43,6 +43,7 @@
     "id": "sebastian-galleguillos",
     "name": "Sebastian Galleguillos",
     "normalized": "sebastian galleguillos",
+    "plusOne": true,
     "rsvp": {
       "status": "attending",
       "attendees": 1,
@@ -1201,6 +1202,50 @@
     "id": "roberto",
     "name": "Roberto",
     "normalized": "roberto",
+    "rsvp": {
+      "status": "pending",
+      "attendees": 1,
+      "confirmedAt": null
+    }
+  },
+  {
+    "id": "mario-navarrete",
+    "name": "Mario Navarrete",
+    "normalized": "mario navarrete",
+    "plusOne": true,
+    "rsvp": {
+      "status": "pending",
+      "attendees": 1,
+      "confirmedAt": null
+    }
+  },
+  {
+    "id": "renato-arias",
+    "name": "Renato Arias",
+    "normalized": "renato arias",
+    "plusOne": true,
+    "rsvp": {
+      "status": "pending",
+      "attendees": 1,
+      "confirmedAt": null
+    }
+  },
+  {
+    "id": "francisco-caneo",
+    "name": "Francisco Caneo",
+    "normalized": "francisco caneo",
+    "plusOne": true,
+    "rsvp": {
+      "status": "pending",
+      "attendees": 1,
+      "confirmedAt": null
+    }
+  },
+  {
+    "id": "ismael-olivares",
+    "name": "Ismael Olivares",
+    "normalized": "ismael olivares",
+    "plusOne": true,
     "rsvp": {
       "status": "pending",
       "attendees": 1,

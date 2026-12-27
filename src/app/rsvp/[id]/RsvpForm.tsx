@@ -13,11 +13,17 @@ export default function RsvpForm({ guest }: Props) {
   );
   const [dietary, setDietary] = useState<string>(guest.rsvp.dietary ?? '');
   const [message, setMessage] = useState<string>(guest.rsvp.message ?? '');
+  const [withCompanion, setWithCompanion] = useState<boolean>(
+    Boolean(guest.plusOne) && guest.rsvp.status === 'attending' && guest.rsvp.attendees > 1
+  );
+  const [companionName, setCompanionName] = useState<string>(guest.rsvp.companionName ?? '');
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState<null | 'attending' | 'declined' | 'updated'>(null);
   const [error, setError] = useState<string | null>(null);
 
   const alreadyConfirmed = guest.rsvp.status !== 'pending';
+
+  const bringsCompanion = Boolean(guest.plusOne) && status === 'attending' && withCompanion;
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -30,7 +36,8 @@ export default function RsvpForm({ guest }: Props) {
         body: JSON.stringify({
           id: guest.id,
           status,
-          attendees: 1,
+          attendees: bringsCompanion ? 2 : 1,
+          companionName: bringsCompanion ? companionName.trim() || undefined : undefined,
           dietary: dietary || undefined,
           message: message || undefined,
         }),
@@ -120,6 +127,34 @@ export default function RsvpForm({ guest }: Props) {
 
       {status === 'attending' && (
         <>
+          {guest.plusOne && (
+            <div className="space-y-3">
+              <label className="flex items-center gap-3 rounded-lg border border-sand-200 bg-white px-4 py-3 cursor-pointer hover:bg-sand-50">
+                <input
+                  type="checkbox"
+                  checked={withCompanion}
+                  onChange={(e) => setWithCompanion(e.target.checked)}
+                  className="accent-moss-600"
+                />
+                <span className="font-medium text-moss-900">Voy con acompañante</span>
+              </label>
+              {withCompanion && (
+                <div>
+                  <label htmlFor="companionName" className="block text-sm font-medium text-moss-800 mb-1">
+                    Nombre del acompañante (opcional)
+                  </label>
+                  <input
+                    id="companionName"
+                    type="text"
+                    maxLength={120}
+                    value={companionName}
+                    onChange={(e) => setCompanionName(e.target.value)}
+                    className="w-full rounded-md border border-sand-300 px-3 py-2"
+                  />
+                </div>
+              )}
+            </div>
+          )}
           <div>
             <label htmlFor="dietary" className="block text-sm font-medium text-moss-800 mb-1">
               Restricciones alimentarias (opcional)
