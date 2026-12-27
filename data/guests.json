@@ -116,9 +116,10 @@
     "name": "Fanny Oliva",
     "normalized": "fanny oliva",
     "rsvp": {
-      "status": "pending",
+      "status": "attending",
       "attendees": 1,
-      "confirmedAt": null
+      "message": "Gracias por dejarnos ser parte de un día tan especial. Los quiero mucho",
+      "confirmedAt": "2026-12-27T23:10:36.540Z"
     }
   },
   {
