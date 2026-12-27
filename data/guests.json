@@ -127,9 +127,10 @@
     "name": "Jaime Asenjo",
     "normalized": "jaime asenjo",
     "rsvp": {
-      "status": "pending",
+      "status": "attending",
       "attendees": 1,
-      "confirmedAt": null
+      "dietary": "No mariscos",
+      "confirmedAt": "2026-12-27T23:12:26.049Z"
     }
   },
   {
